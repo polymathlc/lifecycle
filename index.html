@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Cycles of Plants and Animals — Polymath Learning Centre</title>
+  <style>
+    /* ======================================================================
+       1. DESIGN TOKENS — Science (Soft Blue) accent
+       ====================================================================== */
+    :root {
+      /* Surfaces */
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #FAFAFA;
+      --bg-tertiary: #F3F3F0;
+      --border-subtle: #E8E8E4;
+      --border-medium: #D4D4CF;
+
+      /* Text */
+      --text-primary: #1A1A1A;
+      --text-secondary: #5C5C5C;
+      --text-tertiary: #8A8A8A;
+      --text-inverse: #FFFFFF;
+
+      /* Accent (Science blue) */
+      --accent-light: #BBDEFB;
+      --accent-base: #64B5F6;
+      --accent-dark: #1E88E5;
+      --accent-bg: #E3F2FD;
+
+      /* Secondary accents for plants vs animals branches */
+      --plant-light: #C8E6C9;
+      --plant-base: #81C784;
+      --plant-dark: #388E3C;
+      --plant-bg: #F1F8E9;
+
+      --animal-light: #FFE0B2;
+      --animal-base: #FFB74D;
+      --animal-dark: #EF6C00;
+      --animal-bg: #FFF3E0;
+
+      /* Shadows */
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-md: 0 2px 4px rgba(0,0,0,0.05), 0 6px 20px rgba(0,0,0,0.08);
+      --shadow-lg: 0 4px 6px rgba(0,0,0,0.05), 0 10px 30px rgba(0,0,0,0.1);
+      --shadow-button: 0 1px 2px rgba(0,0,0,0.05), 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-button-hover: 0 2px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.12);
+
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-2xl: 64px;
+
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 999px;
+
+      /* Typography */
+      --font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-md: 1.125rem;
+      --font-size-lg: 1.5rem;
+      --font-size-xl: 2rem;
+      --font-size-2xl: 2.5rem;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.6;
+
+      /* Transitions */
+      --transition-fast: 0.15s ease;
+      --transition-base: 0.25s ease;
+      --transition-slow: 0.4s ease;
+    }
+
+    /* ======================================================================
+       2. BASE RESET
+       ====================================================================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: var(--font-family);
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      line-height: var(--line-height-normal);
+      min-height: 100vh;
+    }
+    img { max-width: 100%; display: block; }
+    input, button, select, textarea { font-family: inherit; }
+
+    /* ======================================================================
+       3. HEADER
+       ====================================================================== */
+    .polymath-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+    }
+    .polymath-logo {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+    }
+    .print-btn {
+      position: absolute;
+      right: var(--space-lg);
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-base);
+    }
+    .print-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-base);
+      background: var(--accent-bg);
+      box-shadow: var(--shadow-button);
+      transform: translateY(calc(-50% - 1px));
+    }
+    .print-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ======================================================================
+       4. LAYOUT
+       ====================================================================== */
+    .page-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    /* ======================================================================
+       5. TYPOGRAPHY
+       ====================================================================== */
+    .page-title {
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      text-align: center;
+      margin-bottom: var(--space-sm);
+    }
+    .page-subtitle {
+      font-size: var(--font-size-md);
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: var(--space-xl);
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .chapter-label {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-md);
+    }
+    .chapter-label.plant { background: var(--plant-bg); color: var(--plant-dark); }
+    .chapter-label.animal { background: var(--animal-bg); color: var(--animal-dark); }
+
+    .section-heading {
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+      margin-top: var(--space-2xl);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      letter-spacing: 0.01em;
+    }
+    .sub-heading {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+      margin-top: var(--space-xl);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .prose {
+      font-size: var(--font-size-md);
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: var(--space-lg);
+    }
+    .prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .prose em {
+      color: var(--accent-dark);
+      font-style: normal;
+      font-weight: 600;
+    }
+    .term {
+      display: inline;
+      padding: 2px 6px;
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .term.plant {
+      background: var(--plant-bg);
+      color: var(--plant-dark);
+    }
+    .term.animal {
+      background: var(--animal-bg);
+      color: var(--animal-dark);
+    }
+
+    /* ======================================================================
+       6. TAKEAWAY BOX
+       ====================================================================== */
+    .takeaway {
+      max-width: 640px;
+      margin: var(--space-xl) auto;
+      padding: var(--space-lg) var(--space-xl);
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent-base);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: var(--font-size-base);
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+    .takeaway.plant {
+      background: var(--plant-bg);
+      border-left-color: var(--plant-base);
+    }
+    .takeaway.animal {
+      background: var(--animal-bg);
+      border-left-color: var(--animal-base);
+    }
+    .takeaway-label {
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      margin-bottom: var(--space-sm);
+    }
+    .takeaway.plant .takeaway-label { color: var(--plant-dark); }
+    .takeaway.animal .takeaway-label { color: var(--animal-dark); }
+
+    /* ======================================================================
+       7. WIDGET BLOCKS
+       ====================================================================== */
+    .widget-block {
+      max-width: 860px;
+      margin: var(--space-xl) auto;
+      padding: var(--space-lg);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .widget-block-label {
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .widget-block-label::before {
+      content: '✦';
+      font-size: 0.6rem;
+    }
+    .widget-block.plant .widget-block-label { color: var(--plant-dark); }
+    .widget-block.animal .widget-block-label { color: var(--animal-dark); }
+
+    /* ======================================================================
+       8. CONTEXT / CALLOUT CARDS (I'm Inspired, Let's Explore, Science Around Us)
+       ====================================================================== */
+    .callout {
+      max-width: 640px;
+      margin: var(--space-xl) auto;
+      padding: var(--space-lg);
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+    .callout-header {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-md);
+    }
+    .callout.inspired .callout-header {
+      background: #FFF8E1;
+      color: #F57F17;
+    }
+    .callout.explore .callout-header {
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+    }
+    .callout.science-around .callout-header {
+      background: var(--plant-bg);
+      color: var(--plant-dark);
+    }
+    .callout-body {
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .callout-body p + p {
+      margin-top: var(--space-md);
+    }
+    .callout-body strong {
+      color: var(--text-primary);
+    }
+
+    /* ======================================================================
+       9. BUTTONS
+       ====================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: 12px 28px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-base);
+      font-weight: 600;
+      font-family: var(--font-family);
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition-base);
+      user-select: none;
+      outline: none;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--accent-light);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-button);
+    }
+    .btn-primary:hover {
+      background: var(--accent-base);
+      color: var(--text-inverse);
+      box-shadow: var(--shadow-button-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-medium);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-base);
+      background: var(--accent-bg);
+      box-shadow: var(--shadow-button);
+      transform: translateY(-1px);
+    }
+    .btn-sm { padding: 8px 20px; font-size: var(--font-size-sm); }
+
+    /* ======================================================================
+       10. LIFE CYCLE DIAGRAM (circular, the centerpiece interactive)
+       ====================================================================== */
+    .lifecycle-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @media (min-width: 820px) {
+      .lifecycle-wrapper {
+        grid-template-columns: minmax(320px, 1fr) minmax(300px, 1fr);
+        gap: var(--space-xl);
+        align-items: center;
+      }
+    }
+    .lifecycle-diagram {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1;
+      margin: 0 auto;
+    }
+    .lifecycle-svg {
+      width: 100%;
+      height: 100%;
+    }
+    .lifecycle-stage {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--border-medium);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-family);
+      padding: 8px;
+      text-align: center;
+    }
+    .lifecycle-stage:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-base);
+    }
+    .lifecycle-stage.active {
+      border-color: var(--accent-dark);
+      background: var(--accent-bg);
+      transform: scale(1.05);
+      box-shadow: var(--shadow-md);
+    }
+    .lifecycle-wrapper.plant .lifecycle-stage.active {
+      border-color: var(--plant-dark);
+      background: var(--plant-bg);
+    }
+    .lifecycle-wrapper.animal .lifecycle-stage.active {
+      border-color: var(--animal-dark);
+      background: var(--animal-bg);
+    }
+    .stage-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .stage-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Stage positioning for 3-stage cycle (triangle) */
+    .lifecycle-diagram.three-stage .stage-1 { top: 0; left: 50%; transform: translateX(-50%); }
+    .lifecycle-diagram.three-stage .stage-2 { bottom: 0; right: 0; }
+    .lifecycle-diagram.three-stage .stage-3 { bottom: 0; left: 0; }
+    .lifecycle-diagram.three-stage .stage-1.active { top: 0; left: 50%; transform: translateX(-50%) scale(1.05); }
+
+    /* Stage positioning for 4-stage cycle (square) */
+    .lifecycle-diagram.four-stage .stage-1 { top: 0; left: 50%; transform: translateX(-50%); }
+    .lifecycle-diagram.four-stage .stage-2 { top: 50%; right: 0; transform: translateY(-50%); }
+    .lifecycle-diagram.four-stage .stage-3 { bottom: 0; left: 50%; transform: translateX(-50%); }
+    .lifecycle-diagram.four-stage .stage-4 { top: 50%; left: 0; transform: translateY(-50%); }
+    .lifecycle-diagram.four-stage .stage-1.active { top: 0; left: 50%; transform: translateX(-50%) scale(1.05); }
+    .lifecycle-diagram.four-stage .stage-2.active { top: 50%; right: 0; transform: translateY(-50%) scale(1.05); }
+    .lifecycle-diagram.four-stage .stage-3.active { bottom: 0; left: 50%; transform: translateX(-50%) scale(1.05); }
+    .lifecycle-diagram.four-stage .stage-4.active { top: 50%; left: 0; transform: translateY(-50%) scale(1.05); }
+
+    /* Info panel (description of active stage) */
+    .stage-info-panel {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      min-height: 220px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: all var(--transition-base);
+    }
+    .stage-info-panel.pulse {
+      animation: stagePulse 0.4s ease;
+    }
+    @keyframes stagePulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.015); box-shadow: var(--shadow-md); }
+      100% { transform: scale(1); }
+    }
+    .stage-info-title {
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lifecycle-wrapper.plant .stage-info-title { color: var(--plant-dark); }
+    .lifecycle-wrapper.animal .stage-info-title { color: var(--animal-dark); }
+    .stage-info-subtitle {
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stage-info-body {
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ======================================================================
+       11. EXAMPLE TOGGLE (for switching between mango/soybean or animals)
+       ====================================================================== */
+    .example-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+    .example-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-family: var(--font-family);
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .example-btn:hover {
+      border-color: var(--accent-base);
+      background: var(--accent-bg);
+      color: var(--text-primary);
+    }
+    .example-btn.active {
+      background: var(--accent-light);
+      border-color: var(--accent-dark);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-button);
+    }
+    .widget-block.plant .example-btn.active {
+      background: var(--plant-light);
+      border-color: var(--plant-dark);
+    }
+    .widget-block.animal .example-btn.active {
+      background: var(--animal-light);
+      border-color: var(--animal-dark);
+    }
+    .example-btn-emoji { font-size: 1.1rem; }
+
+    /* ======================================================================
+       12. STAGES CATEGORY FILTER (3 vs 4 stages)
+       ====================================================================== */
+    .stages-filter {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .stages-filter-btn {
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-family: var(--font-family);
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+    .stages-filter-btn:hover {
+      border-color: var(--accent-base);
+      background: var(--accent-bg);
+    }
+    .stages-filter-btn.active {
+      background: var(--animal-light);
+      border-color: var(--animal-dark);
+      color: var(--animal-dark);
+      box-shadow: var(--shadow-button);
+    }
+
+    /* ======================================================================
+       13. COMPARISON TABLE (side-by-side animals)
+       ====================================================================== */
+    .compare-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @media (min-width: 720px) {
+      .compare-wrapper {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .compare-pickers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .compare-picker-label {
+      display: block;
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+    .compare-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-medium);
+      font-family: var(--font-family);
+      font-size: var(--font-size-base);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+    .compare-select:focus {
+      outline: none;
+      border-color: var(--accent-dark);
+    }
+    .compare-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-card-title {
+      font-size: var(--font-size-md);
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: var(--font-size-sm);
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row-label {
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+    .compare-row-value {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+    .compare-result {
+      grid-column: 1 / -1;
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent-base);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+    .compare-result-heading {
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .compare-result p + p { margin-top: var(--space-sm); }
+
+    /* ======================================================================
+       14. QUIZ (Let's Apply)
+       ====================================================================== */
+    .quiz-question {
+      max-width: 720px;
+      margin: 0 auto var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-q-number {
+      display: inline-block;
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: var(--accent-bg);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-q-text {
+      font-size: var(--font-size-md);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+      line-height: 1.6;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-primary);
+      font-family: var(--font-family);
+      font-size: var(--font-size-base);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-align: left;
+      width: 100%;
+    }
+    .quiz-option:hover {
+      border-color: var(--accent-base);
+      background: var(--accent-bg);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
+    }
+    .quiz-option.selected {
+      border-color: var(--accent-dark);
+      background: var(--accent-bg);
+    }
+    .quiz-option.correct {
+      border-color: #2E7D32;
+      background: #E8F5E9;
+      color: #1B5E20;
+    }
+    .quiz-option.incorrect {
+      border-color: #C62828;
+      background: #FFEBEE;
+      color: #B71C1C;
+    }
+    .quiz-option-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--font-size-sm);
+      transition: all var(--transition-base);
+    }
+    .quiz-option.selected .quiz-option-letter {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+    }
+    .quiz-option.correct .quiz-option-letter {
+      background: #A5D6A7;
+      color: #1B5E20;
+    }
+    .quiz-option.incorrect .quiz-option-letter {
+      background: #FFCDD2;
+      color: #B71C1C;
+    }
+    .quiz-option-content {
+      flex: 1;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: none;
+    }
+    .quiz-feedback.visible {
+      opacity: 1;
+      transform: translateY(0);
+      display: block;
+    }
+    .quiz-feedback.correct {
+      background: #E8F5E9;
+      color: #1B5E20;
+      border: 1px solid #A5D6A7;
+    }
+    .quiz-feedback.incorrect {
+      background: #FFEBEE;
+      color: #B71C1C;
+      border: 1px solid #FFCDD2;
+    }
+
+    /* Diagram pickers for Question 1 */
+    .diagram-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .diagram-option {
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-medium);
+      background: var(--bg-primary);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      font-family: var(--font-family);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .diagram-option:hover {
+      border-color: var(--accent-base);
+      background: var(--accent-bg);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .diagram-option.selected {
+      border-color: var(--accent-dark);
+      background: var(--accent-bg);
+    }
+    .diagram-option.correct {
+      border-color: #2E7D32;
+      background: #E8F5E9;
+    }
+    .diagram-option.incorrect {
+      border-color: #C62828;
+      background: #FFEBEE;
+    }
+    .diagram-option-number {
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      color: var(--text-tertiary);
+    }
+    .mini-lifecycle {
+      width: 100%;
+      max-width: 160px;
+      height: 140px;
+      position: relative;
+    }
+    .mini-lifecycle svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Short-answer text inputs */
+    .quiz-textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: var(--space-md);
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      font-family: var(--font-family);
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      resize: vertical;
+      transition: border-color var(--transition-fast);
+    }
+    .quiz-textarea:focus {
+      outline: none;
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 3px var(--accent-bg);
+    }
+    .quiz-subquestion {
+      margin-bottom: var(--space-md);
+    }
+    .quiz-subquestion-label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .reveal-toggle {
+      margin-top: var(--space-sm);
+      background: none;
+      border: 1.5px solid var(--border-medium);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-family);
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .reveal-toggle:hover {
+      border-color: var(--accent-base);
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+    }
+    .model-answer {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--accent-bg);
+      border-left: 3px solid var(--accent-base);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+      line-height: 1.6;
+      display: none;
+    }
+    .model-answer.visible { display: block; }
+    .model-answer-label {
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    /* ======================================================================
+       15. SUMMARY TREE (final branching diagram)
+       ====================================================================== */
+    .summary-tree {
+      max-width: 860px;
+      margin: var(--space-xl) auto;
+      background: var(--bg-secondary);
+      padding: var(--space-xl) var(--space-lg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-tree-title {
+      text-align: center;
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--plant-light);
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      display: inline-block;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: var(--space-xl);
+    }
+    .summary-tree-branches {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    @media (min-width: 720px) {
+      .summary-tree-branches {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .summary-branch {
+      text-align: center;
+    }
+    .summary-branch-header {
+      font-size: var(--font-size-md);
+      font-weight: 700;
+      color: var(--text-inverse);
+      padding: 8px 20px;
+      border-radius: var(--radius-md);
+      display: inline-block;
+      margin-bottom: var(--space-lg);
+    }
+    .summary-branch.animals .summary-branch-header {
+      background: #E57373;
+    }
+    .summary-branch.plants .summary-branch-header {
+      background: #E57373;
+    }
+    .summary-cycle-label {
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: var(--space-md) 0;
+    }
+    .summary-cycle {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .summary-stage {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-base);
+    }
+    .summary-stage:hover {
+      transform: scale(1.08);
+    }
+    .summary-stage.animal-3 { background: #B2DFDB; }
+    .summary-stage.animal-4 { background: #FFCC80; }
+    .summary-stage.plant { background: #C8E6C9; }
+
+    /* ======================================================================
+       16. ANIMATIONS & UTILITIES
+       ====================================================================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeInUp 0.5s ease-out both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .section-gap {
+      height: var(--space-2xl);
+    }
+    .divider-wave {
+      max-width: 860px;
+      margin: var(--space-2xl) auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+    }
+
+    /* Confetti */
+    @keyframes confettiFall {
+      0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      top: -10px;
+      animation: confettiFall 2.5s ease-in forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ======================================================================
+       17. HERO ILLUSTRATION
+       ====================================================================== */
+    .hero-illustration {
+      max-width: 520px;
+      margin: 0 auto var(--space-lg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding: var(--space-lg);
+    }
+    .hero-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-base);
+    }
+    .hero-icon:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .hero-arrow {
+      color: var(--border-medium);
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+
+    /* ======================================================================
+       18. KEY QUESTIONS LIST (from the original "What I Am Learning")
+       ====================================================================== */
+    .key-questions {
+      max-width: 640px;
+      margin: var(--space-lg) auto;
+      padding: var(--space-lg);
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+    .key-questions-label {
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      margin-bottom: var(--space-md);
+    }
+    .key-questions ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .key-questions li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .key-questions li::before {
+      content: '›';
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================================
+       19. RESPONSIVE
+       ====================================================================== */
+    @media (max-width: 600px) {
+      .page-title { font-size: var(--font-size-xl); }
+      .section-heading { font-size: var(--font-size-lg); }
+      .polymath-logo { height: 48px; }
+      .print-btn { right: var(--space-md); padding: 6px 8px; }
+      .widget-block { padding: var(--space-md); }
+      .lifecycle-stage {
+        width: 88px;
+        height: 88px;
+      }
+      .stage-emoji { font-size: 1.6rem; }
+      .stage-label { font-size: 0.65rem; }
+    }
+
+    /* ======================================================================
+       20. PRINT STYLESHEET (A4)
+       ====================================================================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm 20mm;
+      }
+      .print-btn,
+      .example-toggle,
+      .stages-filter,
+      .reveal-toggle,
+      .confetti-piece {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: #1A1A1A !important;
+        font-size: 11pt;
+        line-height: 1.6;
+      }
+      .polymath-header {
+        border-bottom: 1px solid #ccc !important;
+        box-shadow: none !important;
+        padding: 8mm 0 !important;
+      }
+      .polymath-logo {
+        height: 48px !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .page-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .prose {
+        max-width: 100% !important;
+        font-size: 11pt;
+        color: #1A1A1A !important;
+      }
+      .section-heading, .sub-heading {
+        max-width: 100% !important;
+      }
+      .widget-block {
+        max-width: 100% !important;
+        background: white !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-inside: avoid;
+      }
+      .callout {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        background: white !important;
+        page-break-inside: avoid;
+      }
+      .callout-header {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .takeaway {
+        max-width: 100% !important;
+        background: #f0f7ff !important;
+        border-left: 3px solid #42A5F5 !important;
+        page-break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .takeaway.plant {
+        background: #f1f8e9 !important;
+        border-left: 3px solid #81C784 !important;
+      }
+      .takeaway.animal {
+        background: #FFF3E0 !important;
+        border-left: 3px solid #FFB74D !important;
+      }
+      .term {
+        background: #e8f4fd !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .term.plant {
+        background: #f1f8e9 !important;
+      }
+      .term.animal {
+        background: #FFF3E0 !important;
+      }
+      .quiz-option {
+        page-break-inside: avoid;
+        background: white !important;
+      }
+      .quiz-option.correct {
+        background: #E8F5E9 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .lifecycle-stage {
+        box-shadow: none !important;
+        background: white !important;
+        border: 2px solid #888 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .lifecycle-stage.active {
+        background: #e8f4fd !important;
+        border-color: #1E88E5 !important;
+      }
+      .stage-info-panel {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+      .compare-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+      .summary-tree {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        background: white !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+      }
+      .summary-stage, .summary-tree-title, .summary-branch-header {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .model-answer {
+        display: block !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .quiz-feedback { display: none !important; }
+      .quiz-question, .callout, .widget-block, .takeaway, .summary-tree {
+        page-break-inside: avoid;
+      }
+      h1, h2, h3, .section-heading, .sub-heading, .page-title {
+        page-break-after: avoid;
+      }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="polymath-header">
+    <img src="https://dl.dropboxusercontent.com/scl/fi/h40yjlyg8ldefwfaa3dib/polymath-logo-sticker.png?rlkey=o1ra4taqy79gt9t8u096v82zj"
+         alt="Polymath Learning Centre"
+         class="polymath-logo" />
+    <button class="print-btn" onclick="window.print()" title="Print / Save as PDF" aria-label="Print this page">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 9V2h12v7"/>
+        <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="page-container animate-in">
+
+    <!-- ===========================================================
+         HERO
+         =========================================================== -->
+    <div style="text-align: center;">
+      <span class="chapter-label">Theme · Cycles</span>
+    </div>
+    <h1 class="page-title">Life Cycles of Plants and Animals</h1>
+    <p class="page-subtitle">
+      Living things change as they grow. Explore the repeated patterns that plants and animals follow, from seed and egg all the way to adult — and back again.
+    </p>
+
+    <div class="hero-illustration">
+      <div class="hero-icon">🌱</div>
+      <span class="hero-arrow">→</span>
+      <div class="hero-icon">🌿</div>
+      <span class="hero-arrow">→</span>
+      <div class="hero-icon">🌳</div>
+      <span class="hero-arrow">→</span>
+      <div class="hero-icon">🥭</div>
+      <span class="hero-arrow">↺</span>
+    </div>
+
+    <div class="key-questions">
+      <div class="key-questions-label">What you'll learn</div>
+      <ul>
+        <li>What is a <strong>life cycle</strong>, and why do living things have one?</li>
+        <li>What are the <strong>stages</strong> in the life cycle of a plant?</li>
+        <li>What are the <strong>stages</strong> in the life cycles of different animals?</li>
+        <li>How are the life cycles of animals <strong>similar or different</strong>?</li>
+      </ul>
+    </div>
+
+    <div class="divider-wave"></div>
+
+    <!-- ===========================================================
+         CHAPTER 4 — LIFE CYCLES OF PLANTS
+         =========================================================== -->
+    <div style="text-align: center; margin-top: var(--space-xl);">
+      <span class="chapter-label plant">Chapter 4 · Plants</span>
+    </div>
+    <h2 class="section-heading" style="text-align: center;">Life Cycles of Plants</h2>
+
+    <p class="prose">
+      Have you ever looked at a seed in a fruit and wondered how it can grow into a whole tree?
+      In this chapter, we follow a mango seed as it grows — and meet a few other plants along the way — to understand the pattern of change that every plant goes through.
+    </p>
+
+    <!-- SECTION: What is a life cycle? -->
+    <h3 class="sub-heading">What is a life cycle?</h3>
+
+    <p class="prose">
+      Different living things go through different life cycles. <strong>A life cycle is a <span class="term plant">repeated pattern of change</span></strong>. Living things change as they grow over time and reproduce. Life cycles ensure that living things of the same kind can continue to live on Earth.
+    </p>
+
+    <div class="takeaway plant">
+      <div class="takeaway-label">Key idea</div>
+      A <strong>life cycle</strong> is a repeated pattern of change as a living thing grows over time and reproduces.
+    </div>
+
+    <!-- SECTION: Stages in the life cycle of a plant -->
+    <h3 class="sub-heading">What are the stages in the life cycle of a plant?</h3>
+
+    <p class="prose">
+      Plants grow over time. They go through a repeated pattern of change in their life cycle.
+      Let's follow the stages of a <strong>mango plant</strong> below — and then look at a <strong>soybean plant</strong> to see if the pattern is the same.
+    </p>
+
+    <!-- WIDGET 1: Plant life cycle explorer -->
+    <div class="widget-block plant">
+      <div class="widget-block-label">Explore · Plant life cycle</div>
+
+      <div class="example-toggle" id="plantExampleToggle">
+        <button class="example-btn active" data-plant="mango">
+          <span class="example-btn-emoji">🥭</span> Mango plant
+        </button>
+        <button class="example-btn" data-plant="soybean">
+          <span class="example-btn-emoji">🫘</span> Soybean plant
+        </button>
+      </div>
+
+      <div class="lifecycle-wrapper plant">
+        <div class="lifecycle-diagram three-stage" id="plantDiagram">
+          <!-- Background arrows SVG -->
+          <svg class="lifecycle-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="plantArrow" viewBox="0 0 10 10" refX="5" refY="5"
+                markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#A5D6A7"/>
+              </marker>
+            </defs>
+            <!-- Three curved arrows: seed→young (bottom-left to top), young→adult (top to bottom-right), adult→seed (bottom-right to bottom-left) -->
+            <path d="M 110 300 Q 100 150 190 80" fill="none" stroke="#A5D6A7" stroke-width="3" stroke-linecap="round" marker-end="url(#plantArrow)"/>
+            <path d="M 190 80 Q 280 150 270 300" fill="none" stroke="#A5D6A7" stroke-width="3" stroke-linecap="round" marker-end="url(#plantArrow)"/>
+            <path d="M 270 310 Q 190 350 110 310" fill="none" stroke="#A5D6A7" stroke-width="3" stroke-linecap="round" marker-end="url(#plantArrow)"/>
+          </svg>
+          <button class="lifecycle-stage stage-1 active" data-stage="young" aria-label="Young plant stage">
+            <span class="stage-emoji" id="plantStage1Emoji">🌱</span>
+            <span class="stage-label">Young plant</span>
+          </button>
+          <button class="lifecycle-stage stage-2" data-stage="adult" aria-label="Adult plant stage">
+            <span class="stage-emoji" id="plantStage2Emoji">🌳</span>
+            <span class="stage-label">Adult plant</span>
+          </button>
+          <button class="lifecycle-stage stage-3" data-stage="seed" aria-label="Seed stage">
+            <span class="stage-emoji" id="plantStage3Emoji">🌰</span>
+            <span class="stage-label">Seed</span>
+          </button>
+        </div>
+
+        <div class="stage-info-panel" id="plantStageInfo">
+          <div class="stage-info-subtitle">Stage 2 · Young plant</div>
+          <div class="stage-info-title"><span id="plantInfoEmoji">🌱</span> <span id="plantInfoTitle">Young plant</span></div>
+          <div class="stage-info-body" id="plantInfoBody">
+            The seed grew into a young plant. You can see the first small leaves and stem poking out of the soil. The young plant is much smaller than an adult plant and has no flowers or fruits yet.
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: var(--space-lg); color: var(--text-tertiary); font-size: var(--font-size-sm); font-weight: 600;">
+        Tap any stage to read about it · Switch between mango and soybean above
+      </p>
+    </div>
+
+    <p class="prose">
+      Notice the pattern? Whether we look at a mango plant or a soybean plant, the life cycle has the <strong>same three stages</strong>. The seed grows into a young plant, the young plant grows into an adult plant, and the adult plant produces flowers and fruits with new seeds — and the cycle begins again.
+    </p>
+
+    <div class="takeaway plant">
+      <div class="takeaway-label">Stages of a plant</div>
+      There are <strong>three stages</strong> in the life cycle of a plant. The stages are the <strong>seed</strong>, the <strong>young plant</strong> and the <strong>adult plant</strong>.
+    </div>
+
+    <!-- CALLOUT: I'm Inspired — Herbarium -->
+    <div class="callout inspired">
+      <div class="callout-header">💡 I'm Inspired</div>
+      <div class="callout-body">
+        <p>The <strong>Singapore Botanic Gardens Herbarium</strong> was set up in 1875. It has a collection of dried pressed plant specimens collected from places throughout Southeast Asia. This allows scientists to study plant diversity.</p>
+        <p>This collection can also be used to help identify new plants found on field trips. Scientists continue to discover new plants as they study and learn more about the plants around them.</p>
+      </div>
+    </div>
+
+    <!-- CALLOUT: Let's Explore — Seed bank -->
+    <div class="callout explore">
+      <div class="callout-header">🔎 Let's Explore</div>
+      <div class="callout-body">
+        <p>Some plants are in danger of dying out. We need to protect the seeds of such plants. <strong>Singapore's first seed bank</strong> was opened in 2019 to help protect these seeds.</p>
+        <p>A seed bank stores seeds safely until they are needed.</p>
+        <p><em>How does this help the plants? Why is it important to do so?</em></p>
+      </div>
+    </div>
+
+    <!-- WHAT I HAVE LEARNT -->
+    <h3 class="sub-heading">What I Have Learnt · Plants</h3>
+    <div style="max-width: 640px; margin: 0 auto var(--space-xl);">
+      <ol style="padding-left: 24px; font-size: var(--font-size-base); color: var(--text-secondary); line-height: 1.8;">
+        <li style="margin-bottom: var(--space-sm);">Living things such as plants go through a <strong>repeated pattern of change</strong> and grow over time in their life cycle.</li>
+        <li>There are <strong>three stages</strong> in the life cycle of a plant. The stages are the <strong>seed</strong>, the <strong>young plant</strong> and the <strong>adult plant</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="divider-wave"></div>
+
+    <!-- ===========================================================
+         CHAPTER 5 — LIFE CYCLES OF ANIMALS
+         =========================================================== -->
+    <div style="text-align: center; margin-top: var(--space-xl);">
+      <span class="chapter-label animal">Chapter 5 · Animals</span>
+    </div>
+    <h2 class="section-heading" style="text-align: center;">Life Cycles of Animals</h2>
+
+    <p class="prose">
+      Now that we know plants have three stages in their life cycle, what about animals? Do all animals have three stages too? Let's walk through the park with Belle and find out. We'll meet chickens, frogs, grasshoppers, cockroaches — and a few surprising ones — to see how their life cycles are <strong>similar or different</strong>.
+    </p>
+
+    <h3 class="sub-heading">What are the stages in the life cycles of different animals?</h3>
+
+    <p class="prose">
+      <strong>Some animals have three stages in their life cycles.</strong> Some of the young animals look like their parents, while some do not. Explore these four animals below — chicken, frog, grasshopper, and cockroach — and see how their stages compare.
+    </p>
+
+    <!-- WIDGET 2: Three-stage animals explorer -->
+    <div class="widget-block animal">
+      <div class="widget-block-label">Explore · 3-stage animal life cycles</div>
+
+      <div class="example-toggle" id="threeStageToggle">
+        <button class="example-btn active" data-animal="chicken">
+          <span class="example-btn-emoji">🐔</span> Chicken
+        </button>
+        <button class="example-btn" data-animal="frog">
+          <span class="example-btn-emoji">🐸</span> Frog
+        </button>
+        <button class="example-btn" data-animal="grasshopper">
+          <span class="example-btn-emoji">🦗</span> Grasshopper
+        </button>
+        <button class="example-btn" data-animal="cockroach">
+          <span class="example-btn-emoji">🪳</span> Cockroach
+        </button>
+      </div>
+
+      <div class="lifecycle-wrapper animal">
+        <div class="lifecycle-diagram three-stage" id="threeStageDiagram">
+          <svg class="lifecycle-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="animalArrow" viewBox="0 0 10 10" refX="5" refY="5"
+                markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#FFB74D"/>
+              </marker>
+            </defs>
+            <path d="M 110 300 Q 100 150 190 80" fill="none" stroke="#FFB74D" stroke-width="3" stroke-linecap="round" marker-end="url(#animalArrow)"/>
+            <path d="M 190 80 Q 280 150 270 300" fill="none" stroke="#FFB74D" stroke-width="3" stroke-linecap="round" marker-end="url(#animalArrow)"/>
+            <path d="M 270 310 Q 190 350 110 310" fill="none" stroke="#FFB74D" stroke-width="3" stroke-linecap="round" marker-end="url(#animalArrow)"/>
+          </svg>
+          <button class="lifecycle-stage stage-1 active" data-stage="adult" aria-label="Adult stage">
+            <span class="stage-emoji" id="threeStage1Emoji">🐔</span>
+            <span class="stage-label">Adult</span>
+          </button>
+          <button class="lifecycle-stage stage-2" data-stage="egg" aria-label="Egg stage">
+            <span class="stage-emoji" id="threeStage2Emoji">🥚</span>
+            <span class="stage-label">Egg</span>
+          </button>
+          <button class="lifecycle-stage stage-3" data-stage="young" aria-label="Young stage">
+            <span class="stage-emoji" id="threeStage3Emoji">🐤</span>
+            <span class="stage-label" id="threeStage3Label">Young</span>
+          </button>
+        </div>
+
+        <div class="stage-info-panel" id="threeStageInfo">
+          <div class="stage-info-subtitle" id="threeStageInfoSubtitle">Adult · Chicken</div>
+          <div class="stage-info-title"><span id="threeStageInfoEmoji">🐔</span> <span id="threeStageInfoTitle">Adult chicken</span></div>
+          <div class="stage-info-body" id="threeStageInfoBody">
+            The adult chicken lives on land.
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: var(--space-lg); color: var(--text-tertiary); font-size: var(--font-size-sm); font-weight: 600;">
+        Tap a stage to read about it · Switch animals above
+      </p>
+    </div>
+
+    <!-- Callout about young terminology -->
+    <div class="callout science-around">
+      <div class="callout-header">🌏 Science Around Us · Names for the young</div>
+      <div class="callout-body">
+        <p>Each animal has a special name for its young stage:</p>
+        <p>
+          • The young of a <strong>chicken</strong> is called a <span class="term animal">chick</span>.<br>
+          • The young of a <strong>frog</strong> is called a <span class="term animal">tadpole</span>.<br>
+          • The young of a <strong>grasshopper</strong> is called a <span class="term animal">nymph</span>.<br>
+          • The young of a <strong>cockroach</strong> is also called a <span class="term animal">nymph</span>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Science Around Us - Frog eggs + moulting -->
+    <div class="callout science-around">
+      <div class="callout-header">🌏 Science Around Us · Protection and moulting</div>
+      <div class="callout-body">
+        <p><strong>Frog eggs have a jelly-like covering.</strong> The covering protects the eggs from being eaten by other animals. It also keeps the eggs from drying out.</p>
+        <p>As a young insect grows bigger, it sheds its outer skin and grows a new one. This process is called <span class="term animal">moulting</span>. Grasshopper and cockroach nymphs moult several times as they grow and become adults.</p>
+      </div>
+    </div>
+
+    <!-- 4-STAGE ANIMALS -->
+    <p class="prose">
+      <strong>Some animals have four stages in their life cycles.</strong> The young of these animals do not look like the adult at all. Let's look at three animals that surprise us at every stage: the mealworm beetle, the butterfly, and the mosquito.
+    </p>
+
+    <!-- WIDGET 3: Four-stage animals explorer -->
+    <div class="widget-block animal">
+      <div class="widget-block-label">Explore · 4-stage animal life cycles</div>
+
+      <div class="example-toggle" id="fourStageToggle">
+        <button class="example-btn active" data-animal="beetle">
+          <span class="example-btn-emoji">🪲</span> Mealworm beetle
+        </button>
+        <button class="example-btn" data-animal="butterfly">
+          <span class="example-btn-emoji">🦋</span> Butterfly
+        </button>
+        <button class="example-btn" data-animal="mosquito">
+          <span class="example-btn-emoji">🦟</span> Mosquito
+        </button>
+      </div>
+
+      <div class="lifecycle-wrapper animal">
+        <div class="lifecycle-diagram four-stage" id="fourStageDiagram">
+          <svg class="lifecycle-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="animalArrow4" viewBox="0 0 10 10" refX="5" refY="5"
+                markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#FFB74D"/>
+              </marker>
+            </defs>
+            <!-- Four arrows: top→right, right→bottom, bottom→left, left→top -->
+            <path d="M 230 90 Q 310 130 310 190" fill="none" stroke="#FFB74D" stroke-width="3" stroke-linecap="round" marker-end="url(#animalArrow4)"/>
+            <path d="M 310 230 Q 310 290 230 300" fill="none" stroke="#FFB74D" stroke-width="3" stroke-linecap="round" marker-end="url(#animalArrow4)"/>
+            <path d="M 150 300 Q 70 290 70 230" fill="none" stroke="#FFB74D" stroke-width="3" stroke-linecap="round" marker-end="url(#animalArrow4)"/>
+            <path d="M 70 190 Q 70 130 150 90" fill="none" stroke="#FFB74D" stroke-width="3" stroke-linecap="round" marker-end="url(#animalArrow4)"/>
+          </svg>
+          <button class="lifecycle-stage stage-1 active" data-stage="adult" aria-label="Adult stage">
+            <span class="stage-emoji" id="fourStage1Emoji">🪲</span>
+            <span class="stage-label">Adult</span>
+          </button>
+          <button class="lifecycle-stage stage-2" data-stage="egg" aria-label="Egg stage">
+            <span class="stage-emoji" id="fourStage2Emoji">🥚</span>
+            <span class="stage-label">Egg</span>
+          </button>
+          <button class="lifecycle-stage stage-3" data-stage="larva" aria-label="Larva stage">
+            <span class="stage-emoji" id="fourStage3Emoji">🐛</span>
+            <span class="stage-label">Larva</span>
+          </button>
+          <button class="lifecycle-stage stage-4" data-stage="pupa" aria-label="Pupa stage">
+            <span class="stage-emoji" id="fourStage4Emoji">🫘</span>
+            <span class="stage-label">Pupa</span>
+          </button>
+        </div>
+
+        <div class="stage-info-panel" id="fourStageInfo">
+          <div class="stage-info-subtitle" id="fourStageInfoSubtitle">Adult · Mealworm beetle</div>
+          <div class="stage-info-title"><span id="fourStageInfoEmoji">🪲</span> <span id="fourStageInfoTitle">Adult mealworm beetle</span></div>
+          <div class="stage-info-body" id="fourStageInfoBody">
+            The adult mealworm beetle lives on land. It has wings and can fly.
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: var(--space-lg); color: var(--text-tertiary); font-size: var(--font-size-sm); font-weight: 600;">
+        Tap a stage to read about it · Switch animals above
+      </p>
+    </div>
+
+    <!-- Science Around Us — caterpillar + mosquito -->
+    <div class="callout science-around">
+      <div class="callout-header">🌏 Science Around Us · Caterpillar prolegs</div>
+      <div class="callout-body">
+        <p>Like all insects, caterpillars have six legs. However, caterpillars have five more pairs of <span class="term animal">prolegs</span>. Prolegs are <strong>false legs</strong> that help the caterpillars to move. Caterpillars lose their prolegs when they become adults.</p>
+      </div>
+    </div>
+
+    <div class="callout science-around">
+      <div class="callout-header">🌏 Science Around Us · Mosquitoes in Singapore</div>
+      <div class="callout-body">
+        <p>Did you know that more than <strong>180 species of mosquitoes</strong> have been identified in Singapore? Most of the mosquitoes do not spread diseases, but some do. For example, <em>Aedes albopictus</em> and <em>Aedes aegypti</em> spread dengue.</p>
+      </div>
+    </div>
+
+    <!-- Let's Explore - Dengue -->
+    <div class="callout explore">
+      <div class="callout-header">🔎 Let's Explore · Stop Dengue</div>
+      <div class="callout-body">
+        <p>Dengue fever is a disease spread by infected mosquitoes such as <em>Aedes aegypti</em>. When temperatures and rainfall are higher, mosquitoes breed more quickly. Hence, the number of dengue fever cases increases.</p>
+        <p>We can reduce the number of mosquitoes breeding by removing their breeding spots in our schools and homes.</p>
+        <p><strong>STOP DENGUE WITH B-L-O-C-K.</strong> Do the Mozzie Wipeout:</p>
+        <p>
+          <strong>B</strong>reak up hardened soil<br>
+          <strong>L</strong>ift and empty flowerpot plates<br>
+          <strong>O</strong>verturn pails and wipe their rims<br>
+          <strong>C</strong>hange water in vases<br>
+          <strong>K</strong>eep roof gutters clear and place BTI insecticide
+        </p>
+      </div>
+    </div>
+
+    <!-- Takeaway for number of stages -->
+    <div class="takeaway animal">
+      <div class="takeaway-label">Stages of animals</div>
+      There are <strong>three or four stages</strong> in the life cycles of different animals. A life cycle with three stages includes the <strong>egg</strong>, the <strong>young</strong> and the <strong>adult</strong>. A life cycle with four stages includes the <strong>egg</strong>, the <strong>larva</strong>, the <strong>pupa</strong> and the <strong>adult</strong>.
+    </div>
+
+    <div class="divider-wave"></div>
+
+    <!-- ===========================================================
+         SECTION: HOW ARE THE LIFE CYCLES OF ANIMALS SIMILAR OR DIFFERENT?
+         =========================================================== -->
+    <h3 class="sub-heading">How are the life cycles of animals similar or different?</h3>
+
+    <p class="prose">
+      When we compare, we can use <strong>observable characteristics</strong> to identify similarities and differences between the life cycles of animals. Observable characteristics include the <strong>number of stages</strong> and the <strong>physical features</strong> of the animals. Pick any two animals below and we'll compare their life cycles for you.
+    </p>
+
+    <!-- WIDGET 4: Comparison tool -->
+    <div class="widget-block animal">
+      <div class="widget-block-label">Compare · Any two animals</div>
+
+      <div class="compare-pickers">
+        <div>
+          <label class="compare-picker-label">Animal A</label>
+          <select class="compare-select" id="compareA">
+            <option value="chicken">🐔 Chicken</option>
+            <option value="frog" selected>🐸 Frog</option>
+            <option value="grasshopper">🦗 Grasshopper</option>
+            <option value="cockroach">🪳 Cockroach</option>
+            <option value="beetle">🪲 Mealworm beetle</option>
+            <option value="butterfly">🦋 Butterfly</option>
+            <option value="mosquito">🦟 Mosquito</option>
+          </select>
+        </div>
+        <div>
+          <label class="compare-picker-label">Animal B</label>
+          <select class="compare-select" id="compareB">
+            <option value="chicken">🐔 Chicken</option>
+            <option value="frog">🐸 Frog</option>
+            <option value="grasshopper" selected>🦗 Grasshopper</option>
+            <option value="cockroach">🪳 Cockroach</option>
+            <option value="beetle">🪲 Mealworm beetle</option>
+            <option value="butterfly">🦋 Butterfly</option>
+            <option value="mosquito">🦟 Mosquito</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="compare-wrapper">
+        <div class="compare-card" id="compareCardA">
+          <!-- Filled by JS -->
+        </div>
+        <div class="compare-card" id="compareCardB">
+          <!-- Filled by JS -->
+        </div>
+        <div class="compare-result" id="compareResult">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <p class="prose">
+      For example, the life cycles of the <strong>frog</strong> and the <strong>grasshopper</strong> are similar because both have three stages. However, the life cycles are different because the young of a frog does not look like the adult, but the young of the grasshopper looks like the adult.
+    </p>
+
+    <p class="prose">
+      The life cycles of the <strong>frog</strong> and the <strong>mosquito</strong> are similar because the young do not look like the adults. However, the life cycles are different because the frog has three stages in its life cycle, while the mosquito has four stages in its life cycle.
+    </p>
+
+    <!-- Maria Sibylla Merian callout -->
+    <div class="callout inspired">
+      <div class="callout-header">💡 I'm Inspired · Maria Sibylla Merian</div>
+      <div class="callout-body">
+        <p><strong>Maria Sibylla Merian</strong> was born in 1647. She was a German scientist who studied the life cycles of plants and animals. Since her youth, Merian was fascinated to see that caterpillars grow into butterflies.</p>
+        <p>She created detailed drawings to illustrate her observations. In 1705, she published a book that illustrated the different life cycles of plants and animals.</p>
+        <p>Merian was one of the first scientists to show the various life cycles in detail. She had combined her knowledge of art and science to create the detailed drawings.</p>
+      </div>
+    </div>
+
+    <!-- Takeaway -->
+    <div class="takeaway animal">
+      <div class="takeaway-label">Comparing life cycles</div>
+      Life cycles of animals can be <strong>compared</strong> by observing the stages in the life cycles. We can also compare the <strong>characteristics</strong> of the young and the adult.
+    </div>
+
+    <div class="divider-wave"></div>
+
+    <!-- ===========================================================
+         LET'S APPLY — QUIZ
+         =========================================================== -->
+    <h2 class="section-heading" style="text-align: center;">
+      <span style="background: var(--accent-bg); color: var(--accent-dark); padding: 6px 18px; border-radius: var(--radius-full); font-size: var(--font-size-md); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">Let's Apply</span>
+    </h2>
+    <p class="prose" style="text-align: center;">
+      Try these three questions from the textbook. Click an option to see instant feedback.
+    </p>
+
+    <!-- QUESTION 1: Which shows the life cycle of a plant? -->
+    <div class="quiz-question">
+      <span class="quiz-q-number">Question 1</span>
+      <div class="quiz-q-text">Which of the following shows the life cycle of a plant?</div>
+      <div class="diagram-options" id="q1Options">
+        <!-- Option 1: Seed, Young, Adult in a correct plant cycle -->
+        <button class="diagram-option" data-correct="true" data-id="q1a">
+          <span class="diagram-option-number">(1)</span>
+          <div class="mini-lifecycle">
+            <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="m1a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#EF9A9A"/>
+                </marker>
+              </defs>
+              <!-- Cycle: Seed (top) -> Young (right bottom) -> Adult (left bottom) -> Seed -->
+              <rect x="55" y="5" width="50" height="22" rx="11" fill="#FFE0B2" stroke="#FFB74D" stroke-width="1.5"/>
+              <text x="80" y="20" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#5C3317">Seed</text>
+              <rect x="95" y="100" width="55" height="22" rx="11" fill="#FFE0B2" stroke="#FFB74D" stroke-width="1.5"/>
+              <text x="122.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#5C3317">Young</text>
+              <rect x="10" y="100" width="55" height="22" rx="11" fill="#FFE0B2" stroke="#FFB74D" stroke-width="1.5"/>
+              <text x="37.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#5C3317">Adult</text>
+              <!-- Arrows: Seed → Young, Young → Adult, Adult → Seed -->
+              <path d="M 100 26 Q 135 60 125 100" fill="none" stroke="#EF9A9A" stroke-width="1.8" marker-end="url(#m1a)"/>
+              <path d="M 95 115 L 70 115" fill="none" stroke="#EF9A9A" stroke-width="1.8" marker-end="url(#m1a)"/>
+              <path d="M 35 100 Q 25 60 60 26" fill="none" stroke="#EF9A9A" stroke-width="1.8" marker-end="url(#m1a)"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Option 2: Adult, Young, Seed — reverse cycle (incorrect) -->
+        <button class="diagram-option" data-correct="false" data-id="q1b">
+          <span class="diagram-option-number">(2)</span>
+          <div class="mini-lifecycle">
+            <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="m1b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#81C784"/>
+                </marker>
+              </defs>
+              <rect x="55" y="5" width="50" height="22" rx="11" fill="#C8E6C9" stroke="#81C784" stroke-width="1.5"/>
+              <text x="80" y="20" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#1B5E20">Adult</text>
+              <rect x="95" y="100" width="55" height="22" rx="11" fill="#C8E6C9" stroke="#81C784" stroke-width="1.5"/>
+              <text x="122.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#1B5E20">Young</text>
+              <rect x="10" y="100" width="55" height="22" rx="11" fill="#C8E6C9" stroke="#81C784" stroke-width="1.5"/>
+              <text x="37.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#1B5E20">Seed</text>
+              <!-- Reverse direction: Seed → Young → Adult → Seed -->
+              <path d="M 60 26 Q 25 60 35 100" fill="none" stroke="#81C784" stroke-width="1.8" marker-end="url(#m1b)"/>
+              <path d="M 65 115 L 90 115" fill="none" stroke="#81C784" stroke-width="1.8" marker-end="url(#m1b)"/>
+              <path d="M 125 100 Q 135 60 100 26" fill="none" stroke="#81C784" stroke-width="1.8" marker-end="url(#m1b)"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Option 3: Seed, Young, Adult with bidirectional arrows (incorrect - no cycle) -->
+        <button class="diagram-option" data-correct="false" data-id="q1c">
+          <span class="diagram-option-number">(3)</span>
+          <div class="mini-lifecycle">
+            <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="m1c" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#B39DDB"/>
+                </marker>
+              </defs>
+              <rect x="55" y="5" width="50" height="22" rx="11" fill="#D1C4E9" stroke="#B39DDB" stroke-width="1.5"/>
+              <text x="80" y="20" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#311B92">Seed</text>
+              <rect x="95" y="100" width="55" height="22" rx="11" fill="#D1C4E9" stroke="#B39DDB" stroke-width="1.5"/>
+              <text x="122.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#311B92">Young</text>
+              <rect x="10" y="100" width="55" height="22" rx="11" fill="#D1C4E9" stroke="#B39DDB" stroke-width="1.5"/>
+              <text x="37.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#311B92">Adult</text>
+              <!-- Bidirectional seed-adult and young-adult (not cyclic) -->
+              <path d="M 60 26 L 35 100" fill="none" stroke="#B39DDB" stroke-width="1.8" marker-start="url(#m1c)" marker-end="url(#m1c)"/>
+              <path d="M 100 26 L 125 100" fill="none" stroke="#B39DDB" stroke-width="1.8" marker-start="url(#m1c)" marker-end="url(#m1c)"/>
+              <path d="M 95 115 L 65 115" fill="none" stroke="#B39DDB" stroke-width="1.8" marker-end="url(#m1c)"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Option 4: Young, Adult, Seed — converging to adult (incorrect) -->
+        <button class="diagram-option" data-correct="false" data-id="q1d">
+          <span class="diagram-option-number">(4)</span>
+          <div class="mini-lifecycle">
+            <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="m1d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#FFB74D"/>
+                </marker>
+              </defs>
+              <rect x="55" y="5" width="50" height="22" rx="11" fill="#FFE0B2" stroke="#FFB74D" stroke-width="1.5"/>
+              <text x="80" y="20" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#E65100">Adult</text>
+              <rect x="95" y="100" width="55" height="22" rx="11" fill="#FFE0B2" stroke="#FFB74D" stroke-width="1.5"/>
+              <text x="122.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#E65100">Young</text>
+              <rect x="10" y="100" width="55" height="22" rx="11" fill="#FFE0B2" stroke="#FFB74D" stroke-width="1.5"/>
+              <text x="37.5" y="115" text-anchor="middle" font-family="Century Gothic, sans-serif" font-size="9" font-weight="700" fill="#E65100">Seed</text>
+              <!-- Both young and seed point toward adult -->
+              <path d="M 125 100 Q 135 60 100 26" fill="none" stroke="#FFB74D" stroke-width="1.8" marker-end="url(#m1d)"/>
+              <path d="M 35 100 Q 25 60 60 26" fill="none" stroke="#FFB74D" stroke-width="1.8" marker-end="url(#m1d)"/>
+              <path d="M 65 115 L 90 115" fill="none" stroke="#FFB74D" stroke-width="1.8" marker-end="url(#m1d)"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+      <div class="quiz-feedback" id="q1Feedback"></div>
+    </div>
+
+    <!-- QUESTION 2: mosquito vs mealworm beetle -->
+    <div class="quiz-question">
+      <span class="quiz-q-number">Question 2</span>
+      <div class="quiz-q-text">The diagrams below show the life cycles of a mosquito and a mealworm beetle.</div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-bottom: var(--space-lg);">
+        <div style="text-align: center; padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <div style="font-size: 2.5rem; line-height: 1;">🦟</div>
+          <div style="font-size: var(--font-size-sm); font-weight: 700; margin: 6px 0 4px; color: var(--text-primary);">Life cycle of a mosquito</div>
+          <div style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.5;">
+            egg → larva → pupa → adult<br>
+            <em>(4 stages)</em>
+          </div>
+        </div>
+        <div style="text-align: center; padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <div style="font-size: 2.5rem; line-height: 1;">🪲</div>
+          <div style="font-size: var(--font-size-sm); font-weight: 700; margin: 6px 0 4px; color: var(--text-primary);">Life cycle of a mealworm beetle</div>
+          <div style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.5;">
+            egg → larva → pupa → adult<br>
+            <em>(4 stages)</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-subquestion">
+        <label class="quiz-subquestion-label">(a) Based on the information above, state a <strong>similarity</strong> between the life cycles of a mosquito and a mealworm beetle.</label>
+        <textarea class="quiz-textarea" id="q2a" placeholder="Type your answer here..."></textarea>
+        <button class="reveal-toggle" onclick="toggleModelAnswer('q2aModel')">Show model answer</button>
+        <div class="model-answer" id="q2aModel">
+          <div class="model-answer-label">Model answer</div>
+          Both the mosquito and the mealworm beetle have <strong>four stages</strong> in their life cycles. <em>(Other acceptable answers: the young of both animals do not look like the adult; both have a larva and pupa stage.)</em>
+        </div>
+      </div>
+
+      <div class="quiz-subquestion">
+        <label class="quiz-subquestion-label">(b) Based on the information above, state a <strong>difference</strong> between the life cycles of the mosquito and the mealworm beetle.</label>
+        <textarea class="quiz-textarea" id="q2b" placeholder="Type your answer here..."></textarea>
+        <button class="reveal-toggle" onclick="toggleModelAnswer('q2bModel')">Show model answer</button>
+        <div class="model-answer" id="q2bModel">
+          <div class="model-answer-label">Model answer</div>
+          The mosquito larva and pupa live near the water surface, while the mealworm beetle larva and pupa live on land. <em>(Other acceptable answers: the mosquito lays eggs in stagnant water, while the mealworm beetle lays eggs on land.)</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUESTION 3: MCQ about chicken, frog, grasshopper -->
+    <div class="quiz-question">
+      <span class="quiz-q-number">Question 3</span>
+      <div class="quiz-q-text">The diagram below shows three animals.</div>
+
+      <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-lg); padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+        <div style="text-align: center;">
+          <div style="font-size: 3rem; line-height: 1;">🐔</div>
+          <div style="font-size: var(--font-size-xs); font-weight: 600; color: var(--text-secondary); margin-top: 6px;">chicken</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 3rem; line-height: 1;">🐸</div>
+          <div style="font-size: var(--font-size-xs); font-weight: 600; color: var(--text-secondary); margin-top: 6px;">frog</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 3rem; line-height: 1;">🦗</div>
+          <div style="font-size: var(--font-size-xs); font-weight: 600; color: var(--text-secondary); margin-top: 6px;">grasshopper</div>
+        </div>
+      </div>
+
+      <div style="font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-md);">
+        Which one of the following statements about the life cycles of these animals is correct?
+      </div>
+
+      <div class="quiz-options" id="q3Options">
+        <button class="quiz-option" data-correct="false">
+          <span class="quiz-option-letter">1</span>
+          <span class="quiz-option-content">The adults have wings.</span>
+        </button>
+        <button class="quiz-option" data-correct="false">
+          <span class="quiz-option-letter">2</span>
+          <span class="quiz-option-content">The eggs are laid in water.</span>
+        </button>
+        <button class="quiz-option" data-correct="false">
+          <span class="quiz-option-letter">3</span>
+          <span class="quiz-option-content">The young look like the adults.</span>
+        </button>
+        <button class="quiz-option" data-correct="true">
+          <span class="quiz-option-letter">4</span>
+          <span class="quiz-option-content">The life cycles have three stages.</span>
+        </button>
+      </div>
+      <div class="quiz-feedback" id="q3Feedback"></div>
+    </div>
+
+    <div class="divider-wave"></div>
+
+    <!-- ===========================================================
+         WHAT I HAVE LEARNT — SUMMARY TREE
+         =========================================================== -->
+    <h2 class="section-heading" style="text-align: center;">What I Have Learnt</h2>
+    <p class="prose" style="text-align: center;">
+      In the topic of <strong>Life Cycles of Plants and Animals</strong>, you have learnt:
+    </p>
+
+    <div style="max-width: 640px; margin: 0 auto var(--space-lg);">
+      <ol style="padding-left: 24px; font-size: var(--font-size-base); color: var(--text-secondary); line-height: 1.8;">
+        <li style="margin-bottom: var(--space-sm);">Animals go through a <strong>pattern of change</strong> and grow over time in their life cycles.</li>
+        <li>Different animals have <strong>different life cycles</strong> — some have three stages, others have four.</li>
+      </ol>
+    </div>
+
+    <div class="summary-tree">
+      <div class="summary-tree-title">Life cycles</div>
+      <div class="summary-tree-branches">
+        <!-- Animals branch -->
+        <div class="summary-branch animals">
+          <div class="summary-branch-header">Animals</div>
+
+          <div class="summary-cycle-label">3 stages</div>
+          <div class="summary-cycle">
+            <div class="summary-stage animal-3">Adult</div>
+            <div class="summary-stage animal-3">Egg</div>
+            <div class="summary-stage animal-3">Young</div>
+          </div>
+
+          <div class="summary-cycle-label">4 stages</div>
+          <div class="summary-cycle">
+            <div class="summary-stage animal-4">Adult</div>
+            <div class="summary-stage animal-4">Egg</div>
+            <div class="summary-stage animal-4">Larva</div>
+            <div class="summary-stage animal-4">Pupa</div>
+          </div>
+        </div>
+
+        <!-- Plants branch -->
+        <div class="summary-branch plants">
+          <div class="summary-branch-header">Flowering plants</div>
+          <div class="summary-cycle-label">3 stages</div>
+          <div class="summary-cycle">
+            <div class="summary-stage plant">Adult</div>
+            <div class="summary-stage plant">Seed</div>
+            <div class="summary-stage plant">Young</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Remember</div>
+      A life cycle has <strong>no first or last stage</strong> — the stages are <em>repeated</em>. Life cycles ensure that living things of the same kind can continue to live on Earth.
+    </div>
+
+    <div class="section-gap"></div>
+
+  </main>
+
+  <script>
+    /* ========================================================================
+       DATA — Stage descriptions, word-for-word from the textbook
+       ======================================================================== */
+
+    // --- Plants ---
+    const PLANTS = {
+      mango: {
+        emoji: '🥭',
+        name: 'Mango plant',
+        stages: {
+          seed: {
+            emoji: '🌰',
+            title: 'Seed',
+            body: 'Every mango plant begins life as a seed. Chen planted his mango seed in the soil, watered it, and waited. Inside the seed is everything needed to start growing — the young plant just needs soil, water, and sunlight to begin.'
+          },
+          young: {
+            emoji: '🌱',
+            title: 'Young plant',
+            body: 'The seed grew into a young plant. The young mango plant has small green leaves and a thin stem. It is much smaller than an adult tree and does not yet have any flowers or fruits.'
+          },
+          adult: {
+            emoji: '🌳',
+            title: 'Adult plant',
+            body: 'The young plant grew into an adult plant. The adult mango tree is large with many leaves. It started to have flowers and fruits. Inside each fruit is a new seed — and the life cycle begins again.'
+          }
+        }
+      },
+      soybean: {
+        emoji: '🫘',
+        name: 'Soybean plant',
+        stages: {
+          seed: {
+            emoji: '🫘',
+            title: 'Seed',
+            body: 'The soybean seed is small, oval, and pale yellow. Like the mango seed, it holds everything the young plant needs to sprout. When planted in soil and watered, the seed begins to grow.'
+          },
+          young: {
+            emoji: '🌱',
+            title: 'Young plant',
+            body: 'The seed grew into a young plant. The young soybean plant has a short stem with a few small leaves. It does not yet have any flowers or bean pods.'
+          },
+          adult: {
+            emoji: '🌿',
+            title: 'Adult plant',
+            body: 'The young plant grew into an adult plant. The adult soybean plant is tall and leafy, with pods of new soybean seeds hanging from it. The life cycle continues as these seeds can grow into new plants.'
+          }
+        }
+      }
+    };
+
+    // --- Three-stage animals ---
+    const THREE_STAGE_ANIMALS = {
+      chicken: {
+        emoji: '🐔',
+        name: 'Chicken',
+        youngName: 'Chick',
+        summary: 'The life cycle of a chicken has three stages. The stages are the egg, the young and the adult. The young of the chicken is called a chick.',
+        stages: {
+          egg: {
+            emoji: '🥚',
+            title: 'Egg',
+            body: 'The egg is laid by the adult chicken. The eggs are kept warm until the chick hatches out.'
+          },
+          young: {
+            emoji: '🐤',
+            title: 'Young (chick)',
+            body: 'The chick lives on land. It looks like the adult — it has the same body shape, just smaller and covered in fluffy yellow down.'
+          },
+          adult: {
+            emoji: '🐔',
+            title: 'Adult chicken',
+            body: 'The adult chicken lives on land. It has feathers and can lay eggs to continue the life cycle.'
+          }
+        }
+      },
+      frog: {
+        emoji: '🐸',
+        name: 'Frog',
+        youngName: 'Tadpole',
+        summary: 'The life cycle of a frog has three stages. The stages are the egg, the young and the adult. The young of the frog is called a tadpole.',
+        stages: {
+          egg: {
+            emoji: '🥚',
+            title: 'Egg',
+            body: 'The egg is laid by the adult frog. Frog eggs have a jelly-like covering. The covering protects the eggs from being eaten by other animals. It also keeps the eggs from drying out.'
+          },
+          young: {
+            emoji: '🐟',
+            title: 'Young (tadpole)',
+            body: 'The tadpole lives in water. It has a tail and does not look like the adult frog.'
+          },
+          adult: {
+            emoji: '🐸',
+            title: 'Adult frog',
+            body: 'The adult frog lives on land and in water. It has four legs and no tail — quite different from the tadpole it once was.'
+          }
+        }
+      },
+      grasshopper: {
+        emoji: '🦗',
+        name: 'Grasshopper',
+        youngName: 'Nymph',
+        summary: 'The life cycle of a grasshopper has three stages. The stages are the egg, the young and the adult. The young of the grasshopper is called a nymph.',
+        stages: {
+          egg: {
+            emoji: '🥚',
+            title: 'Egg',
+            body: 'The egg is laid by the adult grasshopper.'
+          },
+          young: {
+            emoji: '🦗',
+            title: 'Young (nymph)',
+            body: 'The grasshopper nymph lives on land. It looks like the adult. It does not have wings. It moults several times as it grows and becomes an adult.'
+          },
+          adult: {
+            emoji: '🦗',
+            title: 'Adult grasshopper',
+            body: 'The adult grasshopper lives on land. It has wings and can fly.'
+          }
+        }
+      },
+      cockroach: {
+        emoji: '🪳',
+        name: 'Cockroach',
+        youngName: 'Nymph',
+        summary: 'The life cycle of a cockroach has three stages. The stages are the egg, the young and the adult. The young of the cockroach is called a nymph.',
+        stages: {
+          egg: {
+            emoji: '🥚',
+            title: 'Egg',
+            body: 'The egg is laid by the adult cockroach. These eggs are found in an egg case.'
+          },
+          young: {
+            emoji: '🪳',
+            title: 'Young (nymph)',
+            body: 'The cockroach nymph lives on land. It looks like the adult. It does not have wings. It moults several times as it grows and becomes an adult.'
+          },
+          adult: {
+            emoji: '🪳',
+            title: 'Adult cockroach',
+            body: 'The adult cockroach lives on land. It has wings and can fly.'
+          }
+        }
+      }
+    };
+
+    // --- Four-stage animals ---
+    const FOUR_STAGE_ANIMALS = {
+      beetle: {
+        emoji: '🪲',
+        name: 'Mealworm beetle',
+        summary: 'The life cycle of a beetle has four stages. The stages are the egg, the larva, the pupa and the adult.',
+        stages: {
+          egg: {
+            emoji: '🥚',
+            title: 'Egg',
+            body: 'The egg is laid by the adult mealworm beetle.'
+          },
+          larva: {
+            emoji: '🐛',
+            title: 'Larva (mealworm)',
+            body: 'The mealworm beetle larva lives on land. It does not look like the adult. It eats a lot and moults many times as it grows.'
+          },
+          pupa: {
+            emoji: '🫘',
+            title: 'Pupa',
+            body: 'The mealworm beetle pupa does not eat. It does not look like the adult. It continues to develop into an adult in the pupal case.'
+          },
+          adult: {
+            emoji: '🪲',
+            title: 'Adult mealworm beetle',
+            body: 'The adult mealworm beetle lives on land. It has wings and can fly.'
+          }
+        }
+      },
+      butterfly: {
+        emoji: '🦋',
+        name: 'Butterfly',
+        summary: 'The butterfly has four stages in its life cycle. The stages are the egg, the larva, the pupa and the adult. The butterfly larva is also called a caterpillar.',
+        stages: {
+          egg: {
+            emoji: '🥚',
+            title: 'Egg',
+            body: 'The egg is laid on a leaf by the adult butterfly.'
+          },
+          larva: {
+            emoji: '🐛',
+            title: 'Larva (caterpillar)',
+            body: 'The butterfly larva is also called a caterpillar. It lives on land. It does not look like the adult. It eats a lot and moults many times as it grows.'
+          },
+          pupa: {
+            emoji: '🍃',
+            title: 'Pupa',
+            body: 'The butterfly pupa does not eat. It does not look like the adult. It continues to develop into an adult in the pupal case.'
+          },
+          adult: {
+            emoji: '🦋',
+            title: 'Adult butterfly',
+            body: 'The adult butterfly lives on land. It has wings and can fly.'
+          }
+        }
+      },
+      mosquito: {
+        emoji: '🦟',
+        name: 'Mosquito',
+        summary: 'The mosquito has four stages in its life cycle. The stages are the egg, the larva, the pupa and the adult. The mosquito larva is also called a wriggler.',
+        stages: {
+          egg: {
+            emoji: '🥚',
+            title: 'Egg',
+            body: 'The egg is laid in stagnant water by the adult mosquito.'
+          },
+          larva: {
+            emoji: '〰️',
+            title: 'Larva (wriggler)',
+            body: 'The mosquito larva is also called a wriggler. It lives near the water surface. It does not look like the adult. It eats a lot and moults many times as it grows.'
+          },
+          pupa: {
+            emoji: '🫧',
+            title: 'Pupa',
+            body: 'The mosquito pupa lives near the water surface. It does not look like the adult. It does not eat. It continues to develop into an adult in the pupal case.'
+          },
+          adult: {
+            emoji: '🦟',
+            title: 'Adult mosquito',
+            body: 'The adult mosquito lives on land. It has wings and can fly.'
+          }
+        }
+      }
+    };
+
+    // --- Data for the comparison tool ---
+    const COMPARE_DATA = {
+      chicken:     { emoji: '🐔', name: 'Chicken',         stages: 3, youngName: 'Chick',    youngLooksLikeAdult: true,  lives: 'on land',             adultHasWings: true,  canFly: false, eggLocation: 'on land' },
+      frog:        { emoji: '🐸', name: 'Frog',            stages: 3, youngName: 'Tadpole',  youngLooksLikeAdult: false, lives: 'on land and in water', adultHasWings: false, canFly: false, eggLocation: 'in water (jelly-like covering)' },
+      grasshopper: { emoji: '🦗', name: 'Grasshopper',     stages: 3, youngName: 'Nymph',    youngLooksLikeAdult: true,  lives: 'on land',             adultHasWings: true,  canFly: true,  eggLocation: 'on land' },
+      cockroach:   { emoji: '🪳', name: 'Cockroach',       stages: 3, youngName: 'Nymph',    youngLooksLikeAdult: true,  lives: 'on land',             adultHasWings: true,  canFly: true,  eggLocation: 'in an egg case' },
+      beetle:      { emoji: '🪲', name: 'Mealworm beetle', stages: 4, youngName: 'Larva',    youngLooksLikeAdult: false, lives: 'on land',             adultHasWings: true,  canFly: true,  eggLocation: 'on land' },
+      butterfly:   { emoji: '🦋', name: 'Butterfly',       stages: 4, youngName: 'Caterpillar', youngLooksLikeAdult: false, lives: 'on land',          adultHasWings: true,  canFly: true,  eggLocation: 'on a leaf' },
+      mosquito:    { emoji: '🦟', name: 'Mosquito',        stages: 4, youngName: 'Wriggler', youngLooksLikeAdult: false, lives: 'on land (adult); near water surface (larva, pupa)', adultHasWings: true, canFly: true, eggLocation: 'in stagnant water' }
+    };
+
+    /* ========================================================================
+       HELPERS
+       ======================================================================== */
+
+    function pulseElement(el) {
+      if (!el) return;
+      el.classList.remove('pulse');
+      void el.offsetWidth; // force reflow
+      el.classList.add('pulse');
+      setTimeout(() => el.classList.remove('pulse'), 400);
+    }
+
+    function toggleModelAnswer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('visible');
+      const btn = el.previousElementSibling;
+      if (btn && btn.classList.contains('reveal-toggle')) {
+        btn.textContent = el.classList.contains('visible') ? 'Hide model answer' : 'Show model answer';
+      }
+    }
+
+    /* ========================================================================
+       PLANT LIFE CYCLE WIDGET
+       ======================================================================== */
+
+    const plantState = { plant: 'mango', stage: 'young' };
+
+    const plantStageOrder = ['young', 'adult', 'seed']; // matches stage-1, stage-2, stage-3
+    const plantStageSubtitleMap = {
+      young:  'Stage 2 · Young plant',
+      adult:  'Stage 3 · Adult plant',
+      seed:   'Stage 1 · Seed'
+    };
+
+    function renderPlant() {
+      const data = PLANTS[plantState.plant];
+      // Update stage emojis to match plant
+      document.getElementById('plantStage1Emoji').textContent = data.stages.young.emoji;
+      document.getElementById('plantStage2Emoji').textContent = data.stages.adult.emoji;
+      document.getElementById('plantStage3Emoji').textContent = data.stages.seed.emoji;
+
+      // Update info panel
+      const s = data.stages[plantState.stage];
+      document.getElementById('plantInfoEmoji').textContent = s.emoji;
+      document.getElementById('plantInfoTitle').textContent = `${s.title} · ${data.name}`;
+      document.getElementById('plantInfoBody').textContent = s.body;
+      document.querySelector('#plantStageInfo .stage-info-subtitle').textContent = plantStageSubtitleMap[plantState.stage];
+
+      // Set active stage button
+      document.querySelectorAll('#plantDiagram .lifecycle-stage').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stage === plantState.stage);
+      });
+
+      // Set active plant toggle button
+      document.querySelectorAll('#plantExampleToggle .example-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.plant === plantState.plant);
+      });
+
+      pulseElement(document.getElementById('plantStageInfo'));
+    }
+
+    document.querySelectorAll('#plantExampleToggle .example-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        plantState.plant = btn.dataset.plant;
+        renderPlant();
+      });
+    });
+    document.querySelectorAll('#plantDiagram .lifecycle-stage').forEach(btn => {
+      btn.addEventListener('click', () => {
+        plantState.stage = btn.dataset.stage;
+        renderPlant();
+      });
+    });
+
+    /* ========================================================================
+       THREE-STAGE ANIMAL WIDGET
+       ======================================================================== */
+
+    const threeStageState = { animal: 'chicken', stage: 'adult' };
+
+    function renderThreeStage() {
+      const data = THREE_STAGE_ANIMALS[threeStageState.animal];
+
+      // Update emojis on stages (1=adult, 2=egg, 3=young)
+      document.getElementById('threeStage1Emoji').textContent = data.stages.adult.emoji;
+      document.getElementById('threeStage2Emoji').textContent = data.stages.egg.emoji;
+      document.getElementById('threeStage3Emoji').textContent = data.stages.young.emoji;
+      document.getElementById('threeStage3Label').textContent = `Young`;
+
+      // Info panel
+      const s = data.stages[threeStageState.stage];
+      document.getElementById('threeStageInfoEmoji').textContent = s.emoji;
+      document.getElementById('threeStageInfoTitle').textContent = s.title;
+      document.getElementById('threeStageInfoBody').textContent = s.body;
+      const stageLabel = { adult: 'Adult', egg: 'Egg', young: `Young · ${data.youngName}` }[threeStageState.stage];
+      document.getElementById('threeStageInfoSubtitle').textContent = `${stageLabel} · ${data.name}`;
+
+      // Active stage
+      document.querySelectorAll('#threeStageDiagram .lifecycle-stage').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stage === threeStageState.stage);
+      });
+      // Active animal
+      document.querySelectorAll('#threeStageToggle .example-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.animal === threeStageState.animal);
+      });
+
+      pulseElement(document.getElementById('threeStageInfo'));
+    }
+
+    document.querySelectorAll('#threeStageToggle .example-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        threeStageState.animal = btn.dataset.animal;
+        renderThreeStage();
+      });
+    });
+    document.querySelectorAll('#threeStageDiagram .lifecycle-stage').forEach(btn => {
+      btn.addEventListener('click', () => {
+        threeStageState.stage = btn.dataset.stage;
+        renderThreeStage();
+      });
+    });
+
+    /* ========================================================================
+       FOUR-STAGE ANIMAL WIDGET
+       ======================================================================== */
+
+    const fourStageState = { animal: 'beetle', stage: 'adult' };
+
+    function renderFourStage() {
+      const data = FOUR_STAGE_ANIMALS[fourStageState.animal];
+
+      // Update emojis (1=adult, 2=egg, 3=larva, 4=pupa)
+      document.getElementById('fourStage1Emoji').textContent = data.stages.adult.emoji;
+      document.getElementById('fourStage2Emoji').textContent = data.stages.egg.emoji;
+      document.getElementById('fourStage3Emoji').textContent = data.stages.larva.emoji;
+      document.getElementById('fourStage4Emoji').textContent = data.stages.pupa.emoji;
+
+      // Info panel
+      const s = data.stages[fourStageState.stage];
+      document.getElementById('fourStageInfoEmoji').textContent = s.emoji;
+      document.getElementById('fourStageInfoTitle').textContent = s.title;
+      document.getElementById('fourStageInfoBody').textContent = s.body;
+      const stageLabel = { adult: 'Adult', egg: 'Egg', larva: 'Larva', pupa: 'Pupa' }[fourStageState.stage];
+      document.getElementById('fourStageInfoSubtitle').textContent = `${stageLabel} · ${data.name}`;
+
+      // Active stage
+      document.querySelectorAll('#fourStageDiagram .lifecycle-stage').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stage === fourStageState.stage);
+      });
+      // Active animal
+      document.querySelectorAll('#fourStageToggle .example-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.animal === fourStageState.animal);
+      });
+
+      pulseElement(document.getElementById('fourStageInfo'));
+    }
+
+    document.querySelectorAll('#fourStageToggle .example-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fourStageState.animal = btn.dataset.animal;
+        renderFourStage();
+      });
+    });
+    document.querySelectorAll('#fourStageDiagram .lifecycle-stage').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fourStageState.stage = btn.dataset.stage;
+        renderFourStage();
+      });
+    });
+
+    /* ========================================================================
+       COMPARISON TOOL
+       ======================================================================== */
+
+    function buildCompareCard(animalKey) {
+      const d = COMPARE_DATA[animalKey];
+      return `
+        <div class="compare-card-title"><span style="font-size: 1.8rem;">${d.emoji}</span> ${d.name}</div>
+        <div class="compare-row">
+          <span class="compare-row-label">Number of stages</span>
+          <span class="compare-row-value">${d.stages}</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Young stage name</span>
+          <span class="compare-row-value">${d.youngName}</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Young looks like adult?</span>
+          <span class="compare-row-value">${d.youngLooksLikeAdult ? 'Yes' : 'No'}</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Adult lives</span>
+          <span class="compare-row-value">${d.lives}</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Adult has wings?</span>
+          <span class="compare-row-value">${d.adultHasWings ? 'Yes' : 'No'}</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Can fly?</span>
+          <span class="compare-row-value">${d.canFly ? 'Yes' : 'No'}</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row-label">Egg laid</span>
+          <span class="compare-row-value">${d.eggLocation}</span>
+        </div>
+      `;
+    }
+
+    function buildCompareResult(keyA, keyB) {
+      const a = COMPARE_DATA[keyA];
+      const b = COMPARE_DATA[keyB];
+
+      if (keyA === keyB) {
+        return `
+          <div class="compare-result-heading">Note</div>
+          <p>You've selected the same animal twice! Try picking two different animals to see how their life cycles compare.</p>
+        `;
+      }
+
+      // Find similarities
+      const similarities = [];
+      const differences = [];
+
+      // Stages
+      if (a.stages === b.stages) {
+        similarities.push(`Both the <strong>${a.name.toLowerCase()}</strong> and the <strong>${b.name.toLowerCase()}</strong> have <strong>${a.stages} stages</strong> in their life cycles.`);
+      } else {
+        differences.push(`The ${a.name.toLowerCase()} has <strong>${a.stages} stages</strong> in its life cycle, while the ${b.name.toLowerCase()} has <strong>${b.stages} stages</strong> in its life cycle.`);
+      }
+
+      // Young looks like adult
+      if (a.youngLooksLikeAdult === b.youngLooksLikeAdult) {
+        if (a.youngLooksLikeAdult) {
+          similarities.push(`The young of both the ${a.name.toLowerCase()} and the ${b.name.toLowerCase()} <strong>look like</strong> the adult.`);
+        } else {
+          similarities.push(`The young of both the ${a.name.toLowerCase()} and the ${b.name.toLowerCase()} <strong>do not look like</strong> the adult.`);
+        }
+      } else {
+        const lookLike = a.youngLooksLikeAdult ? a : b;
+        const notLookLike = a.youngLooksLikeAdult ? b : a;
+        differences.push(`The young of the <strong>${lookLike.name.toLowerCase()}</strong> looks like the adult, but the young of the <strong>${notLookLike.name.toLowerCase()}</strong> does not look like the adult.`);
+      }
+
+      // Wings
+      if (a.adultHasWings === b.adultHasWings) {
+        if (a.adultHasWings) {
+          similarities.push(`The adults of both the ${a.name.toLowerCase()} and the ${b.name.toLowerCase()} <strong>have wings</strong>.`);
+        } else {
+          similarities.push(`The adults of both the ${a.name.toLowerCase()} and the ${b.name.toLowerCase()} <strong>do not have wings</strong>.`);
+        }
+      } else {
+        const hasWings = a.adultHasWings ? a : b;
+        const noWings = a.adultHasWings ? b : a;
+        differences.push(`The adult ${hasWings.name.toLowerCase()} has wings, while the adult ${noWings.name.toLowerCase()} does not have wings.`);
+      }
+
+      // Egg location
+      if (a.eggLocation !== b.eggLocation) {
+        differences.push(`The eggs of the ${a.name.toLowerCase()} are laid <strong>${a.eggLocation}</strong>, while the eggs of the ${b.name.toLowerCase()} are laid <strong>${b.eggLocation}</strong>.`);
+      }
+
+      let html = '';
+      if (similarities.length > 0) {
+        html += `<div class="compare-result-heading">Similarities</div>`;
+        similarities.forEach(s => { html += `<p>• ${s}</p>`; });
+      }
+      if (differences.length > 0) {
+        html += `<div class="compare-result-heading" style="margin-top: var(--space-md);">Differences</div>`;
+        differences.forEach(d => { html += `<p>• ${d}</p>`; });
+      }
+      return html;
+    }
+
+    function renderCompare() {
+      const a = document.getElementById('compareA').value;
+      const b = document.getElementById('compareB').value;
+      document.getElementById('compareCardA').innerHTML = buildCompareCard(a);
+      document.getElementById('compareCardB').innerHTML = buildCompareCard(b);
+      document.getElementById('compareResult').innerHTML = buildCompareResult(a, b);
+    }
+
+    document.getElementById('compareA').addEventListener('change', renderCompare);
+    document.getElementById('compareB').addEventListener('change', renderCompare);
+
+    /* ========================================================================
+       QUIZ — Question 1 (diagram) and Question 3 (MCQ)
+       ======================================================================== */
+
+    function launchConfetti(count = 25) {
+      const colors = ['#BBDEFB', '#64B5F6', '#C8E6C9', '#81C784', '#FFE0B2', '#FFB74D'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDelay = Math.random() * 0.5 + 's';
+        el.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4000);
+      }
+    }
+
+    // Q1 — diagram options
+    document.querySelectorAll('#q1Options .diagram-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const isCorrect = opt.dataset.correct === 'true';
+        const feedback = document.getElementById('q1Feedback');
+
+        // Reset all
+        document.querySelectorAll('#q1Options .diagram-option').forEach(o => {
+          o.classList.remove('correct', 'incorrect', 'selected');
+        });
+
+        if (isCorrect) {
+          opt.classList.add('correct');
+          feedback.className = 'quiz-feedback correct visible';
+          feedback.innerHTML = `<strong>Correct! 🎉</strong> Diagram (1) shows the life cycle of a plant: <em>seed → young plant → adult plant → seed</em>. The arrows form a cycle — the adult plant produces new seeds, and the pattern repeats.`;
+          launchConfetti(20);
+        } else {
+          opt.classList.add('incorrect');
+          // Reveal the correct one
+          document.querySelectorAll('#q1Options .diagram-option').forEach(o => {
+            if (o.dataset.correct === 'true') o.classList.add('correct');
+          });
+          feedback.className = 'quiz-feedback incorrect visible';
+          feedback.innerHTML = `Not quite. A plant life cycle goes <strong>seed → young plant → adult plant → back to seed</strong>, all in one direction. Diagram <strong>(1)</strong> is the correct cycle — the arrows form a single loop.`;
+        }
+      });
+    });
+
+    // Q3 — MCQ
+    document.querySelectorAll('#q3Options .quiz-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const isCorrect = opt.dataset.correct === 'true';
+        const feedback = document.getElementById('q3Feedback');
+
+        document.querySelectorAll('#q3Options .quiz-option').forEach(o => {
+          o.classList.remove('correct', 'incorrect', 'selected');
+        });
+
+        if (isCorrect) {
+          opt.classList.add('correct');
+          feedback.className = 'quiz-feedback correct visible';
+          feedback.innerHTML = `<strong>Correct! 🎉</strong> All three animals — chicken, frog, and grasshopper — have <strong>three stages</strong> in their life cycles (egg, young, adult). The other options don't apply to all three: chickens don't have wings that fly, eggs aren't always laid in water (chicken and grasshopper eggs aren't), and the young frog (tadpole) does not look like the adult.`;
+          launchConfetti(20);
+        } else {
+          opt.classList.add('incorrect');
+          document.querySelectorAll('#q3Options .quiz-option').forEach(o => {
+            if (o.dataset.correct === 'true') o.classList.add('correct');
+          });
+          feedback.className = 'quiz-feedback incorrect visible';
+          const hints = {
+            '1': `Chickens don't fly in the same way flying insects do, and the question asks about a common feature. Look at what <em>all three</em> share.`,
+            '2': `Only the frog lays its eggs in water. Chicken and grasshopper eggs are laid on land.`,
+            '3': `The young frog (tadpole) does <strong>not</strong> look like the adult — it lives in water and has a tail.`
+          };
+          const selectedNum = opt.querySelector('.quiz-option-letter').textContent;
+          feedback.innerHTML = `Not quite. ${hints[selectedNum] || ''} The correct answer is <strong>(4) The life cycles have three stages</strong> — all three animals have egg, young, and adult stages.`;
+        }
+      });
+    });
+
+    /* ========================================================================
+       INITIAL RENDER
+       ======================================================================== */
+
+    renderPlant();
+    renderThreeStage();
+    renderFourStage();
+    renderCompare();
+
+  </script>
+
+</body>
+</html>
